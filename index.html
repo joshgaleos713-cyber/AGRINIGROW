@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AGRINEGROW - UX Screen Flow Board</title>
+  <!-- Google Fonts: Poppins & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Workspace Container -->
+  <div class="workspace">
+
+    <!-- Left Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo">
+          <img src="agrinegrow_icon.png" alt="AGRINEGROW Icon" class="brand-logo-img">
+        </div>
+        <div class="brand-info">
+          <h1 class="brand-title">AGRINEGROW</h1>
+          <span>Agri-Finance Platform</span>
+        </div>
+      </div>
+
+      <!-- Play App Button -->
+      <button id="btn-play-app" class="play-app-sidebar-btn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        Play App Simulation
+      </button>
+
+      <nav class="nav-sections">
+        <div class="nav-group">
+          <span class="group-title">ONBOARDING FLOW</span>
+          <ul class="nav-list">
+            <li><button class="nav-item active" data-target="screen-splash"><span class="dot"></span> Splash</button></li>
+            <li><button class="nav-item" data-target="screen-login"><span class="dot"></span> Login</button></li>
+            <li><button class="nav-item" data-target="screen-dashboard"><span class="dot"></span> Dashboard</button></li>
+          </ul>
+        </div>
+
+        <div class="nav-group">
+          <span class="group-title">MAIN FEATURES</span>
+          <ul class="nav-list">
+            <li><button class="nav-item" data-target="screen-income"><span class="dot"></span> Income</button></li>
+            <li><button class="nav-item" data-target="screen-expenses"><span class="dot"></span> Expenses</button></li>
+            <li><button class="nav-item" data-target="screen-profit"><span class="dot"></span> Profit Analysis</button></li>
+            <li><button class="nav-item" data-target="screen-sales"><span class="dot"></span> Sales Records</button></li>
+            <li><button class="nav-item" data-target="screen-inventory"><span class="dot"></span> Inventory</button></li>
+            <li><button class="nav-item" data-target="screen-trade"><span class="dot"></span> P2P Item Trade 🤝</button></li>
+            <li><button class="nav-item" data-target="screen-reports"><span class="dot"></span> Reports</button></li>
+            <li><button class="nav-item" data-target="screen-profile"><span class="dot"></span> Profile</button></li>
+          </ul>
+        </div>
+
+        <div class="patch-sidebar-wrap">
+          <button id="btn-patch-notes" class="patch-sidebar-btn">
+            <span class="patch-badge">v2.5.0</span>
+            🚀 Incoming Patch Updates
+          </button>
+        </div>
+      </nav>
+
+      <!-- Zoom & Canvas Controls -->
+      <div class="sidebar-footer">
+        <div class="theme-toggle-wrap">
+          <button id="btn-theme-toggle" class="theme-toggle-btn">
+            <svg class="sun-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+            <svg class="moon-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <span id="theme-label">Dark Mode</span>
+          </button>
+        </div>
+
+        <div class="zoom-controls">
+          <button id="btn-zoom-out" title="Zoom Out" class="ctrl-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+          </button>
+          <span id="zoom-badge" class="zoom-badge">100%</span>
+          <button id="btn-zoom-in" title="Zoom In" class="ctrl-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+          </button>
+        </div>
+        <div class="fit-controls">
+          <button id="btn-reset" class="secondary-btn">100% Reset</button>
+          <button id="btn-fit" class="primary-fit-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+            Fit View
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Canvas Viewport -->
+    <main id="canvas-viewport" class="canvas-viewport">
+      
+      <!-- Canvas World Container (Pan & Zoom target) -->
+      <div id="canvas-world" class="canvas-world">
+
+        <!-- Grid Background Pattern -->
+        <div class="canvas-grid-bg"></div>
+
+        <!-- SVG Flow Connections Layer -->
+        <svg id="svg-connectors" class="svg-connectors"></svg>
+
+        <!-- Canvas Sections Container -->
+        <div class="flow-layout">
+
+          <!-- SECTION 1: ONBOARDING -->
+          <div id="section-onboarding" class="section-group" style="left: 100px; top: 120px; width: 1480px; height: 960px;">
+            <div class="section-label">
+              <span class="section-tag">GROUP 01</span>
+              <h2>ONBOARDING & DASHBOARD</h2>
+            </div>
+          </div>
+
+          <!-- SECTION 2: MAIN FEATURES -->
+          <div id="section-features" class="section-group" style="left: 1680px; top: -340px; width: 1560px; height: 1880px;">
+            <div class="section-label">
+              <span class="section-tag">GROUP 02</span>
+              <h2>FINANCE & MANAGEMENT FEATURES</h2>
+            </div>
+          </div>
+
+          <!-- ==================== PHONE MOCKUPS ==================== -->
+
+          <!-- 1. SPLASH SCREEN -->
+          <div id="screen-splash" class="phone-node" style="left: 160px; top: 220px;" data-title="Splash Screen">
+            <div class="phone-frame">
+              <div class="phone-header">
+                <span class="phone-time">09:41</span>
+                <div class="phone-dynamic-island"></div>
+                <div class="phone-icons">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3c-4.97 0-9 4.03-9 9 0 2.12.74 4.07 1.97 5.61L4.35 19.4c-.39.39-.39 1.02 0 1.41.39.39 1.02.39 1.41 0l1.9-1.9C9.2 19.54 10.55 20 12 20c4.97 0 9-4.03 9-9s-4.03-9-9-9z"/></svg>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M15.67 4H14V2h-4v2H8.33C7.6 4 7 4.6 7 5.33v15.33C7 21.4 7.6 22 8.33 22h7.33c.74 0 1.34-.6 1.34-1.33V5.33C17 4.6 16.4 4 15.67 4z"/></svg>
+                </div>
+              </div>
+
+              <!-- Phone Screen View -->
+              <div class="screen-content splash-theme minimalist-splash">
+                <div class="splash-hero-centered">
+                  <div class="splash-logo-circle-large">
+                    <img src="agrinegrow_icon.png" alt="AGRINEGROW Icon" class="splash-hero-img">
+                  </div>
+                  <span class="splash-welcome-tag">WELCOME TO</span>
+                  <h1 class="splash-title">AGRINEGROW</h1>
+                  <p class="splash-subtitle">Agricultural Finance Platform</p>
+                </div>
+
+                <div class="splash-bottom">
+                  <button class="mobile-primary-btn">Get Started</button>
+                </div>
+              </div>
+
+              <div class="phone-home-indicator"></div>
+            </div>
+            <div class="node-label">01. Splash Screen</div>
+          </div>
+
+          <!-- 2. LOGIN SCREEN -->
+          <div id="screen-login" class="phone-node" style="left: 640px; top: 220px;" data-title="Login Screen">
+            <div class="phone-frame">
+              <div class="phone-header">
+                <span class="phone-time">09:41</span>
+                <div class="phone-dynamic-island"></div>
+                <div class="phone-icons">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3c-4.97 0-9 4.03-9 9 0 2.12.74 4.07 1.97 5.61L4.35 19.4c-.39.39-.39 1.02 0 1.41.39.39 1.02.39 1.41 0l1.9-1.9C9.2 19.54 10.55 20 12 20c4.97 0 9-4.03 9-9s-4.03-9-9-9z"/></svg>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M15.67 4H14V2h-4v2H8.33C7.6 4 7 4.6 7 5.33v15.33C7 21.4 7.6 22 8.33 22h7.33c.74 0 1.34-.6 1.34-1.33V5.33C17 4.6 16.4 4 15.67 4z"/></svg>
+                </div>
+              </div>
+
+              <!-- Phone Screen View -->
+              <div class="screen-content white-theme">
+                <div class="app-top-nav">
+                  <div class="nav-back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg></div>
+                  <span class="top-nav-title">Farm Account</span>
+                  <div style="width: 20px;"></div>
+                </div>
+
+                <div class="login-header">
+                  <h2>Welcome Back 👋</h2>
+                  <p>Access your real-time farm balance & crop metrics</p>
+                </div>
+
+                <form class="login-form" onsubmit="return false;">
+                  <div class="input-field">
+                    <label>Mobile Number or Email</label>
+                    <div class="input-wrapper">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                      <input type="text" value="+63 917 890 2345" readonly>
+                    </div>
+                  </div>
+
+                  <div class="input-field">
+                    <label>Password</label>
+                    <div class="input-wrapper">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                      <input type="password" value="••••••••••••" readonly>
+                    </div>
+                  </div>
+
+                  <div class="login-options">
+                    <label class="checkbox-label"><input type="checkbox" checked> Remember me</label>
+                    <a href="#" class="forgot-link">Forgot?</a>
+                  </div>
+
+                  <button class="mobile-primary-btn">Sign In to Farm</button>
+                </form>
+
+                <div class="biometric-box">
+                  <div class="bio-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1B5E20" stroke-width="2"><path d="M12 12v3M12 7v1M12 18v.01M7 9a7 7 0 0 1 10 0M5 12a10 10 0 0 1 14 0"/></svg>
+                  </div>
+                  <span>Quick Face / Touch ID Login</span>
+                </div>
+              </div>
+
+              <div class="phone-home-indicator"></div>
+            </div>
+            <div class="node-label">02. Login Screen</div>
+          </div>
+
+          <!-- 3. DASHBOARD SCREEN -->
+          <div id="screen-dashboard" class="phone-node" style="left: 1120px; top: 220px;" data-title="Dashboard Screen">
+            <div class="phone-frame">
+              <div class="phone-header">
+                <span class="phone-time">09:41</span>
+                <div class="phone-dynamic-island"></div>
+                <div class="phone-icons">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3c-4.97 0-9 4.03-9 9 0 2.12.74 4.07 1.97 5.61L4.35 19.4c-.39.39-.39 1.02 0 1.41.39.39 1.02.39 1.41 0l1.9-1.9C9.2 19.54 10.55 20 12 20c4.97 0 9-4.03 9-9s-4.03-9-9-9z"/></svg>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M15.67 4H14V2h-4v2H8.33C7.6 4 7 4.6 7 5.33v15.33C7 21.4 7.6 22 8.33 22h7.33c.74 0 1.34-.6 1.34-1.33V5.33C17 4.6 16.4 4 15.67 4z"/></svg>
+                </div>
+              </div>
+
+              <!-- Phone Screen View -->
+              <div class="screen-content gray-bg-theme">
+                <div class="dash-user-bar">
+                  <div class="user-info">
+                    <div class="user-avatar">RB</div>
+                    <div>
+                      <strong class="user-name">Rene Batterbonia</strong>
+                    </div>
+                  </div>
+                  <div class="notif-bell">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1E293B" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                    <span class="bell-dot"></span>
+                  </div>
+                </div>
+
+                <!-- Main Balance Card -->
+                <div class="balance-card">
+                  <div class="card-head">
+                    <span>Total Farm Capital</span>
+                    <span class="badge-growth">+18.4%</span>
+                  </div>
+                  <div class="main-amount">₱6,245,000.00</div>
+                  <div class="card-actions">
+                    <button class="mini-btn text-white">+ Cash In</button>
+                    <button class="mini-btn glass-btn">Transfer</button>
+                    <button class="mini-btn glass-btn">🤝 Trade</button>
+                  </div>
+                </div>
+
+                <!-- Organized Quick Feature Grid -->
+                <div class="quick-grid-6">
+                  <div class="q-item">
+                    <div class="q-icon bg-light-green">📈</div>
+                    <span>Income</span>
+                  </div>
+                  <div class="q-item">
+                    <div class="q-icon bg-light-red">📉</div>
+                    <span>Expenses</span>
+                  </div>
+                  <div class="q-item">
+                    <div class="q-icon bg-light-amber">📊</div>
+                    <span>Profit</span>
+                  </div>
+                  <div class="q-item">
+                    <div class="q-icon bg-light-blue">🧾</div>
+                    <span>Sales</span>
+                  </div>
+                  <div class="q-item">
+                    <div class="q-icon bg-light-purple">🤝</div>
+                    <span>P2P Trade</span>
+                  </div>
+                  <div class="q-item">
+                    <div class="q-icon bg-light-emerald">🌾</div>
+                    <span>Stock</span>
+                  </div>
+                </div>
+
+                <!-- Weather Insight Card -->
+                <div class="weather-widget">
+                  <div class="w-icon">☀️</div>
+                  <div class="w-info">
+                    <strong>31°C Optimal Palay Drying Weather</strong>
+                    <span>Soil moisture: 68% (Nueva Ecija Farms)</span>
+                  </div>
+                </div>
+
+                <!-- Recent Transactions Header -->
+                <div class="tx-section-header">
+                  <strong>Recent Farm Activity</strong>
+                  <a href="#">See All</a>
+                </div>
+
+                <!-- Transaction Items -->
+                <div class="tx-list">
+                  <div class="tx-item">
+                    <div class="tx-icon green-tx">🌾</div>
+                    <div class="tx-details">
+                      <strong>Palay Harvest (Grade A)</strong>
+                      <span>Today, 10:30 AM • NFA Station</span>
+                    </div>
+                    <span class="tx-amount positive">+₱710,000</span>
+                  </div>
+                  <div class="tx-item">
+                    <div class="tx-icon red-tx">🌱</div>
+                    <div class="tx-details">
+                      <strong>NPK 14-14-14 & Bio-Pesticide</strong>
+                      <span>Yesterday • AgriVet Supply</span>
+                    </div>
+                    <span class="tx-amount negative">-₱170,000</span>
+                  </div>
+                </div>
+
+                <!-- Bottom Tab Bar -->
+                <div class="bottom-tab-bar">
+                  <div class="tab-item active"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>Home</span></div>
+                  <div class="tab-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg><span>Finance</span></div>
+                  <div class="tab-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>Trade</span></div>
+                  <div class="tab-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg><span>Stock</span></div>
+                  <div class="tab-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>Profile</span></div>
+                </div>
+
+              </div>
+
+              <div class="phone-home-indicator"></div>
+            </div>
+            <div class="node-label">03. Dashboard Screen</div>
+          </div>
+
+          <!-- 4. INCOME SCREEN -->
+          <div id="screen-income" class="phone-node" style="left: 1740px; top: -240px;" data-title="Income Screen">
+            <div class="phone-frame">
+              <div class="phone-header">
+                <span class="phone-time">09:41</span>
+                <div class="phone-dynamic-island"></div>
+                <div class="phone-icons">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3c-4.97 0-9 4.03-9 9 0 2.12.74 4.07 1.97 5.61L4.35 19.4c-.39.39-.39 1.02 0 1.41.39.39 1.02.39 1.41 0l1.9-1.9C9.2 19.54 10.55 20 12 20c4.97 0 9-4.03 9-9s-4.03-9-9-9z"/></svg>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M15.67 4H14V2h-4v2H8.33C7.6 4 7 4.6 7 5.33v15.33C7 21.4 7.6 22 8.33 22h7.33c.74 0 1.34-.6 1.34-1.33V5.33C17 4.6 16.4 4 15.67 4z"/></svg>
+                </div>
+              </div>
+
+              <!-- Phone Screen View -->
+              <div class="screen-content white-theme">
+                <div class="app-top-nav">
+                  <div class="nav-back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg></div>
+                  <span class="top-nav-title">Income & Revenue</span>
+                  <div class="nav-action"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg></div>
+                </div>
+
+                <div class="income-summary-card">
+                  <span>July 2026 Revenue</span>
+                  <h2>₱4,320,000.00</h2>
+                  <div class="inc-chip">+12% vs last month</div>
+                </div>
+
+                <!-- Crop Revenue Progress Breakdown -->
+                <div class="breakdown-box">
+                  <strong class="sub-heading">Revenue by Harvest Category</strong>
+                  
+                  <div class="crop-bar-item">
+                    <div class="crop-bar-info">
+                      <span>🌾 Palay (Rice Paddy)</span>
+                      <strong>₱2,100,000 (48.6%)</strong>
+                    </div>
+                    <div class="progress-track"><div class="progress-fill green-fill" style="width: 48.6%"></div></div>
+                  </div>
+
+                  <div class="crop-bar-item">
+                    <div class="crop-bar-info">
+                      <span>🥥 Copra & Coconut</span>
+                      <strong>₱1,420,000 (32.8%)</strong>
+                    </div>
+                    <div class="progress-track"><div class="progress-fill sec-green-fill" style="width: 32.8%"></div></div>
+                  </div>
+
+                  <div class="crop-bar-item">
+                    <div class="crop-bar-info">
+                      <span>🥭 Carabao Mangoes</span>
+                      <strong>₱800,000 (18.6%)</strong>
+                    </div>
+                    <div class="progress-track"><div class="progress-fill amber-fill" style="width: 18.6%"></div></div>
+                  </div>
+                </div>
+
+                <div class="tx-section-header">
+                  <strong>Income Feed</strong>
+                  <button class="add-mini-cta">+ Record</button>
+                </div>
+
+                <div class="tx-list">
+                  <div class="tx-item">
+                    <div class="tx-icon green-tx">🌾</div>
+                    <div class="tx-details">
+                      <strong>Bulk Palay Sale - PhilRice Coop</strong>
+                      <span>26 Jul • NFA Isabela Silo</span>
+                    </div>
+                    <span class="tx-amount positive">+₱1,200,000</span>
+                  </div>
+                  <div class="tx-item">
+                    <div class="tx-icon green-tx">🍌</div>
+                    <div class="tx-details">
+                      <strong>Cavendish Banana Export #4</strong>
+                      <span>22 Jul • Davao Agro Hub</span>
+                    </div>
+                    <span class="tx-amount positive">+₱920,000</span>
+                  </div>
+                </div>
+
+              </div>
+
+              <div class="phone-home-indicator"></div>
+            </div>
+            <div class="node-label">04. Income Screen</div>
+          </div>
+
+          <!-- 5. EXPENSES SCREEN -->
+          <div id="screen-expenses" class="phone-node" style="left: 2220px; top: -240px;" data-title="Expenses Screen">
+            <div class="phone-frame">
+              <div class="phone-header">
+                <span class="phone-time">09:41</span>
+                <div class="phone-dynamic-island"></div>
+                <div class="phone-icons">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3c-4.97 0-9 4.03-9 9 0 2.12.74 4.07 1.97 5.61L4.35 19.4c-.39.39-.39 1.02 0 1.41.39.39 1.02.39 1.41 0l1.9-1.9C9.2 19.54 10.55 20 12 20c4.97 0 9-4.03 9-9s-4.03-9-9-9z"/></svg>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M15.67 4H14V2h-4v2H8.33C7.6 4 7 4.6 7 5.33v15.33C7 21.4 7.6 22 8.33 22h7.33c.74 0 1.34-.6 1.34-1.33V5.33C17 4.6 16.4 4 15.67 4z"/></svg>
+                </div>
+              </div>
+
+              <!-- Phone Screen View -->
+              <div class="screen-content white-theme">
+                <div class="app-top-nav">
+                  <div class="nav-back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg></div>
+                  <span class="top-nav-title">Farm Expenses</span>
+                  <div class="nav-action"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="1"/><circle cx="12" cy="5" r="1"/><circle cx="12" cy="19" r="1"/></svg></div>
+                </div>
+
+                <div class="expense-summary-card">
+                  <span>Monthly Budget (₱1,500,000)</span>
+                  <h2>₱1,026,000.00</h2>
+                  <div class="budget-meter-wrap">
+                    <div class="budget-fill" style="width: 68.4%"></div>
+                  </div>
+                  <span class="budget-desc">68.4% of budget utilized</span>
+                </div>
+
+                <div class="expense-categories-grid">
+                  <div class="exp-cat-card">
+                    <div class="exp-cat-icon">🌱</div>
+                    <strong>₱444,000</strong>
+                    <span>Seeds & Fertilizer</span>
+                  </div>
+                  <div class="exp-cat-card">
+                    <div class="exp-cat-icon">🚜</div>
+                    <strong>₱288,000</strong>
+                    <span>Fuel & Machinery</span>
+                  </div>
+                  <div class="exp-cat-card">
+                    <div class="exp-cat-icon">👨‍🌾</div>
+                    <strong>₱186,000</strong>
+                    <span>Farm Labor</span>
+                  </div>
+                  <div class="exp-cat-card">
+                    <div class="exp-cat-icon">💧</div>
+                    <strong>₱108,000</strong>
+                    <span>Irrigation & NIA</span>
+                  </div>
+                </div>
+
+                <div class="tx-section-header">
+                  <strong>Recent Expenses</strong>
+                  <a href="#">Scan Receipt</a>
+                </div>
+
+                <div class="tx-list">
+                  <div class="tx-item">
+                    <div class="tx-icon red-tx">🚜</div>
+                    <div class="tx-details">
+                      <strong>Kubota Tractor Maintenance</strong>
+                      <span>25 Jul • Service Center <span class="badge-verified">Verified ✓</span></span>
+                    </div>
+                    <span class="tx-amount negative">-₱84,000</span>
+                  </div>
+                  <div class="tx-item">
+                    <div class="tx-icon red-tx">🌱</div>
+                    <div class="tx-details">
+                      <strong>50 Sacks NPK 14-14-14</strong>
+                      <span>21 Jul • AgriSupply Depot <span class="badge-verified">Verified ✓</span></span>
+                    </div>
+                    <span class="tx-amount negative">-₱102,000</span>
+                  </div>
+                </div>
+
+              </div>
+
+              <div class="phone-home-indicator"></div>
+            </div>
+            <div class="node-label">05. Expenses Screen</div>
+          </div>
+
+          <!-- 6. PROFIT ANALYSIS SCREEN -->
+          <div id="screen-profit" class="phone-node" style="left: 2700px; top: -240px;" data-title="Profit Analysis Screen">
+            <div class="phone-frame">
+              <div class="phone-header">
+                <span class="phone-time">09:41</span>
+                <div class="phone-dynamic-island"></div>
+                <div class="phone-icons">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3c-4.97 0-9 4.03-9 9 0 2.12.74 4.07 1.97 5.61L4.35 19.4c-.39.39-.39 1.02 0 1.41.39.39 1.02.39 1.41 0l1.9-1.9C9.2 19.54 10.55 20 12 20c4.97 0 9-4.03 9-9s-4.03-9-9-9z"/></svg>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M15.67 4H14V2h-4v2H8.33C7.6 4 7 4.6 7 5.33v15.33C7 21.4 7.6 22 8.33 22h7.33c.74 0 1.34-.6 1.34-1.33V5.33C17 4.6 16.4 4 15.67 4z"/></svg>
+                </div>
+              </div>
+
+              <!-- Phone Screen View -->
+              <div class="screen-content white-theme">
+                <div class="app-top-nav">
+                  <div class="nav-back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg></div>
+                  <span class="top-nav-title">Profit Analysis</span>
+                  <div class="nav-action"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></div>
+                </div>
+
+                <!-- Financial Health Score Card -->
+                <div class="health-score-card">
+                  <div class="score-left">
+                    <span>Farm Health Index</span>
+                    <h2>88 <span>/ 100</span></h2>
+                    <span class="score-tag">Grade A • Top PH Producer</span>
+                  </div>
+                  <div class="score-circle">
+                    <svg width="54" height="54" viewBox="0 0 36 36">
+                      <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="#E2E8F0" stroke-width="3.8"/>
+                      <path class="circle-val" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="#1B5E20" stroke-width="3.8" stroke-dasharray="88, 100"/>
+                    </svg>
+                  </div>
+                </div>
+
+                <!-- Revenue vs Expense Chart Mockup -->
+                <div class="chart-box">
+                  <div class="chart-header">
+                    <strong>Net Profit Margin (Q2)</strong>
+                    <span class="net-value">+₱2,610,000 (60.4%)</span>
+                  </div>
+                  <div class="bar-chart-bars">
+                    <div class="bar-col">
+                      <div class="bar-group">
+                        <div class="rev-bar" style="height: 60px;"></div>
+                        <div class="exp-bar" style="height: 25px;"></div>
+                      </div>
+                      <span>Apr</span>
+                    </div>
+                    <div class="bar-col">
+                      <div class="bar-group">
+                        <div class="rev-bar" style="height: 75px;"></div>
+                        <div class="exp-bar" style="height: 30px;"></div>
+                      </div>
+                      <span>May</span>
+                    </div>
+                    <div class="bar-col">
+                      <div class="bar-group">
+                        <div class="rev-bar" style="height: 85px;"></div>
+                        <div class="exp-bar" style="height: 35px;"></div>
+                      </div>
+                      <span>Jun</span>
+                    </div>
+                    <div class="bar-col">
+                      <div class="bar-group">
+                        <div class="rev-bar" style="height: 105px;"></div>
+                        <div class="exp-bar" style="height: 40px;"></div>
+                      </div>
+                      <span class="active-m">Jul</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Top Performing Crops Leaderboard -->
+                <div class="tx-section-header">
+                  <strong>Crop ROI Ranking</strong>
+                </div>
+
+                <div class="crop-ranking-list">
+                  <div class="rank-item">
+                    <span class="rank-num">#1</span>
+                    <div class="rank-info">
+                      <strong>Certified Palay (Rice)</strong>
+                      <span>Net Profit +₱1,600,000</span>
+                    </div>
+                    <span class="roi-badge">+140% ROI</span>
+                  </div>
+                  <div class="rank-item">
+                    <span class="rank-num">#2</span>
+                    <div class="rank-info">
+                      <strong>Sweet Yellow Corn</strong>
+                      <span>Net Profit +₱925,000</span>
+                    </div>
+                    <span class="roi-badge">+115% ROI</span>
+                  </div>
+                </div>
+
+              </div>
+
+              <div class="phone-home-indicator"></div>
+            </div>
+            <div class="node-label">06. Profit Analysis Screen</div>
+          </div>
+
+          <!-- 7. SALES RECORDS SCREEN -->
+          <div id="screen-sales" class="phone-node" style="left: 1740px; top: 460px;" data-title="Sales Records Screen">
+            <div class="phone-frame">
+              <div class="phone-header">
+                <span class="phone-time">09:41</span>
+                <div class="phone-dynamic-island"></div>
+                <div class="phone-icons">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3c-4.97 0-9 4.03-9 9 0 2.12.74 4.07 1.97 5.61L4.35 19.4c-.39.39-.39 1.02 0 1.41.39.39 1.02.39 1.41 0l1.9-1.9C9.2 19.54 10.55 20 12 20c4.97 0 9-4.03 9-9s-4.03-9-9-9z"/></svg>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M15.67 4H14V2h-4v2H8.33C7.6 4 7 4.6 7 5.33v15.33C7 21.4 7.6 22 8.33 22h7.33c.74 0 1.34-.6 1.34-1.33V5.33C17 4.6 16.4 4 15.67 4z"/></svg>
+                </div>
+              </div>
+
+              <!-- Phone Screen View -->
+              <div class="screen-content white-theme">
+                <div class="app-top-nav">
+                  <div class="nav-back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg></div>
+                  <span class="top-nav-title">Sales Invoices</span>
+                  <div class="nav-action"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
+                </div>
+
+                <!-- Sales Volume Bar -->
+                <div class="sales-stats-banner">
+                  <div>
+                    <span>Total Volume Sold</span>
+                    <strong>142 Metric Tons</strong>
+                  </div>
+                  <div>
+                    <span>Pending Receivables</span>
+                    <strong class="amber-text">₱640,000.00</strong>
+                  </div>
+                </div>
+
+                <!-- Status Filter Pills -->
+                <div class="filter-pills">
+                  <button class="pill active">All (18)</button>
+                  <button class="pill">Paid (14)</button>
+                  <button class="pill">Pending (3)</button>
+                  <button class="pill">Draft (1)</button>
+                </div>
+
+                <!-- Invoice Cards List -->
+                <div class="invoice-list">
+                  <div class="inv-card">
+                    <div class="inv-top">
+                      <strong>INV-AG-8092</strong>
+                      <span class="status-badge paid">PAID ✓</span>
+                    </div>
+                    <div class="inv-buyer">
+                      <span>Buyer: <strong>San Miguel Foods Corp.</strong></span>
+                      <strong class="inv-val">₱1,200,000.00</strong>
+                    </div>
+                    <span class="inv-date">Issued: 24 Jul 2026 • Palay 50T</span>
+                  </div>
+
+                  <div class="inv-card">
+                    <div class="inv-top">
+                      <strong>INV-AG-8093</strong>
+                      <span class="status-badge pending">PENDING ⏳</span>
+                    </div>
+                    <div class="inv-buyer">
+                      <span>Buyer: <strong>NFA Isabela Silos</strong></span>
+                      <strong class="inv-val">₱420,000.00</strong>
+                    </div>
+                    <span class="inv-date">Due: 30 Jul 2026 • Palay 18T</span>
+                  </div>
+                </div>
+
+              </div>
+
+              <div class="phone-home-indicator"></div>
+            </div>
+            <div class="node-label">07. Sales Records Screen</div>
+          </div>
+
+          <!-- 8. INVENTORY SCREEN -->
+          <div id="screen-inventory" class="phone-node" style="left: 2220px; top: 460px;" data-title="Inventory Screen">
+            <div class="phone-frame">
+              <div class="phone-header">
+                <span class="phone-time">09:41</span>
+                <div class="phone-dynamic-island"></div>
+                <div class="phone-icons">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3c-4.97 0-9 4.03-9 9 0 2.12.74 4.07 1.97 5.61L4.35 19.4c-.39.39-.39 1.02 0 1.41.39.39 1.02.39 1.41 0l1.9-1.9C9.2 19.54 10.55 20 12 20c4.97 0 9-4.03 9-9s-4.03-9-9-9z"/></svg>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M15.67 4H14V2h-4v2H8.33C7.6 4 7 4.6 7 5.33v15.33C7 21.4 7.6 22 8.33 22h7.33c.74 0 1.34-.6 1.34-1.33V5.33C17 4.6 16.4 4 15.67 4z"/></svg>
+                </div>
+              </div>
+
+              <!-- Phone Screen View -->
+              <div class="screen-content white-theme">
+                <div class="app-top-nav">
+                  <div class="nav-back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg></div>
+                  <span class="top-nav-title">Stock & Storage</span>
+                  <div class="nav-action"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div>
+                </div>
+
+                <!-- Silo Capacity Card -->
+                <div class="silo-card">
+                  <div class="silo-head">
+                    <span>Main Palay Silo #1 Capacity</span>
+                    <strong>850 / 1000 Tons</strong>
+                  </div>
+                  <div class="silo-meter-bar">
+                    <div class="silo-meter-fill" style="width: 85%"></div>
+                  </div>
+                  <div class="silo-foot">
+                    <span>85% Full • 150 Tons Available</span>
+                  </div>
+                </div>
+
+                <div class="tx-section-header">
+                  <strong>Supplies & Machinery Stock</strong>
+                </div>
+
+                <div class="stock-list">
+                  <div class="stock-item">
+                    <div class="stock-icon">🌱</div>
+                    <div class="stock-details">
+                      <strong>NPK 14-14-14 Fertilizer</strong>
+                      <span>50 Sacks Remaining</span>
+                    </div>
+                    <span class="stock-status ok">Sufficient</span>
+                  </div>
+
+                  <div class="stock-item low-alert">
+                    <div class="stock-icon">⛽</div>
+                    <div class="stock-details">
+                      <strong>Kubota Diesel Fuel</strong>
+                      <span>150 Liters Remaining</span>
+                    </div>
+                    <span class="stock-status low">LOW STOCK!</span>
+                  </div>
+
+                  <div class="stock-item">
+                    <div class="stock-icon">🌾</div>
+                    <div class="stock-details">
+                      <strong>RC-222 Certified Palay Seeds</strong>
+                      <span>120 kg in Warehouse B</span>
+                    </div>
+                    <span class="stock-status ok">Sufficient</span>
+                  </div>
+                </div>
+
+              </div>
+
+              <div class="phone-home-indicator"></div>
+            </div>
+            <div class="node-label">08. Inventory Screen</div>
+          </div>
+
+          <!-- 9. REPORTS SCREEN -->
+          <div id="screen-reports" class="phone-node" style="left: 2700px; top: 460px;" data-title="Reports Screen">
+            <div class="phone-frame">
+              <div class="phone-header">
+                <span class="phone-time">09:41</span>
+                <div class="phone-dynamic-island"></div>
+                <div class="phone-icons">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3c-4.97 0-9 4.03-9 9 0 2.12.74 4.07 1.97 5.61L4.35 19.4c-.39.39-.39 1.02 0 1.41.39.39 1.02.39 1.41 0l1.9-1.9C9.2 19.54 10.55 20 12 20c4.97 0 9-4.03 9-9s-4.03-9-9-9z"/></svg>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M15.67 4H14V2h-4v2H8.33C7.6 4 7 4.6 7 5.33v15.33C7 21.4 7.6 22 8.33 22h7.33c.74 0 1.34-.6 1.34-1.33V5.33C17 4.6 16.4 4 15.67 4z"/></svg>
+                </div>
+              </div>
+
+              <!-- Phone Screen View -->
+              <div class="screen-content white-theme">
+                <div class="app-top-nav">
+                  <div class="nav-back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg></div>
+                  <span class="top-nav-title">Financial Reports</span>
+                  <div class="nav-action"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></div>
+                </div>
+
+                <!-- Report Summary Card -->
+                <div class="report-highlight-card">
+                  <div class="rep-icon">📊</div>
+                  <div>
+                    <strong>Q2 Executive Summary</strong>
+                    <p>Net income increased +24.5% driven by record Palay yield in Central Luzon.</p>
+                  </div>
+                </div>
+
+                <div class="tx-section-header">
+                  <strong>Available Documents</strong>
+                </div>
+
+                <div class="report-doc-list">
+                  <div class="doc-item">
+                    <div class="doc-icon">📄</div>
+                    <div class="doc-info">
+                      <strong>Profit & Loss Statement</strong>
+                      <span>Q2 2026 (Apr - Jun) • PDF</span>
+                    </div>
+                    <button class="doc-btn">Download</button>
+                  </div>
+
+                  <div class="doc-item">
+                    <div class="doc-icon">📑</div>
+                    <div class="doc-info">
+                      <strong>BIR Tax & Audit Summary</strong>
+                      <span>Fiscal Year 2025-2026 • PDF</span>
+                    </div>
+                    <button class="doc-btn">Download</button>
+                  </div>
+
+                  <div class="doc-item">
+                    <div class="doc-icon">🌾</div>
+                    <div class="doc-info">
+                      <strong>DA Palay Yield & ROI Summary</strong>
+                      <span>2026 Harvest Season • CSV</span>
+                    </div>
+                    <button class="doc-btn">Export</button>
+                  </div>
+                </div>
+
+              </div>
+
+              <div class="phone-home-indicator"></div>
+            </div>
+            <div class="node-label">09. Reports Screen</div>
+          </div>
+
+          <!-- 10. PROFILE SCREEN -->
+          <div id="screen-profile" class="phone-node" style="left: 1740px; top: 1160px;" data-title="Profile Screen">
+            <div class="phone-frame">
+              <div class="phone-header">
+                <span class="phone-time">09:41</span>
+                <div class="phone-dynamic-island"></div>
+                <div class="phone-icons">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3c-4.97 0-9 4.03-9 9 0 2.12.74 4.07 1.97 5.61L4.35 19.4c-.39.39-.39 1.02 0 1.41.39.39 1.02.39 1.41 0l1.9-1.9C9.2 19.54 10.55 20 12 20c4.97 0 9-4.03 9-9s-4.03-9-9-9z"/></svg>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M15.67 4H14V2h-4v2H8.33C7.6 4 7 4.6 7 5.33v15.33C7 21.4 7.6 22 8.33 22h7.33c.74 0 1.34-.6 1.34-1.33V5.33C17 4.6 16.4 4 15.67 4z"/></svg>
+                </div>
+              </div>
+
+              <!-- Phone Screen View -->
+              <div class="screen-content white-theme">
+                <div class="profile-header-card">
+                  <div class="p-avatar-large">RB</div>
+                  <h3>Rene Batterbonia</h3>
+                  <span class="verified-producer">Verified Commercial Producer ✓</span>
+                  <p class="farm-sub">Batterbonia Agri-Farms • Nueva Ecija, PH 🇵🇭</p>
+                </div>
+
+                <div class="menu-group">
+                  <div class="menu-item">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1B5E20" stroke-width="2"><path d="M3 21h18M3 10h18M5 6l7-3 7 3M4 10v11M20 10v11"/></svg>
+                    <span>LandBank, GCash & PayMaya</span>
+                    <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+                  </div>
+
+                  <div class="menu-item">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1B5E20" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/></svg>
+                    <span>Currency & Units (PHP ₱, Metric)</span>
+                    <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+                  </div>
+
+                  <div class="menu-item">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1B5E20" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                    <span>Security & Biometric Lock</span>
+                    <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+                  </div>
+
+                  <div class="menu-item">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1B5E20" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                    <span>DA Agronomist Support (24/7)</span>
+                    <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+                  </div>
+                </div>
+
+                <button class="logout-btn">Log Out of Account</button>
+              </div>
+
+              <div class="phone-home-indicator"></div>
+            </div>
+            <div class="node-label">10. Profile Screen</div>
+          </div>
+
+          <!-- 11. P2P ITEM TRADE SCREEN -->
+          <div id="screen-trade" class="phone-node" style="left: 2220px; top: 1160px;" data-title="P2P Item Trade Screen">
+            <div class="phone-frame">
+              <div class="phone-header">
+                <span class="phone-time">09:41</span>
+                <div class="phone-dynamic-island"></div>
+                <div class="phone-icons">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3c-4.97 0-9 4.03-9 9 0 2.12.74 4.07 1.97 5.61L4.35 19.4c-.39.39-.39 1.02 0 1.41.39.39 1.02.39 1.41 0l1.9-1.9C9.2 19.54 10.55 20 12 20c4.97 0 9-4.03 9-9s-4.03-9-9-9z"/></svg>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M15.67 4H14V2h-4v2H8.33C7.6 4 7 4.6 7 5.33v15.33C7 21.4 7.6 22 8.33 22h7.33c.74 0 1.34-.6 1.34-1.33V5.33C17 4.6 16.4 4 15.67 4z"/></svg>
+                </div>
+              </div>
+
+              <!-- Phone Screen View -->
+              <div class="screen-content white-theme">
+                <div class="app-top-nav">
+                  <div class="nav-back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg></div>
+                  <span class="top-nav-title">P2P Item Exchange 🤝</span>
+                  <div class="nav-action"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
+                </div>
+
+                <div class="trade-banner-card">
+                  <div class="trade-banner-icon">🤝</div>
+                  <div>
+                    <strong>Farmer-to-Farmer Barter</strong>
+                    <p>Trade fertilizers, seeds & tractor parts directly with fellow farmers cash-free.</p>
+                  </div>
+                </div>
+
+                <!-- Status Filter Pills -->
+                <div class="filter-pills">
+                  <button class="pill active">Active Trades (4)</button>
+                  <button class="pill">My Offers (2)</button>
+                  <button class="pill">Completed (8)</button>
+                </div>
+
+                <div class="tx-section-header">
+                  <strong>Live Trade Proposals</strong>
+                  <button class="add-mini-cta">+ Offer</button>
+                </div>
+
+                <div class="trade-cards-list">
+                  <div class="trade-card">
+                    <div class="trade-card-head">
+                      <strong>TR-PH-402</strong>
+                      <span class="status-badge pending">PROPOSED 🤝</span>
+                    </div>
+                    <div class="trade-items-swap">
+                      <div class="swap-box offer-box">
+                        <span class="swap-label">OFFERING</span>
+                        <strong>10 Sacks NPK 14-14-14</strong>
+                      </div>
+                      <div class="swap-arrow">⇄</div>
+                      <div class="swap-box want-box">
+                        <span class="swap-label">WANT</span>
+                        <strong>5 Bags RC-222 Rice Seeds</strong>
+                      </div>
+                    </div>
+                    <div class="trade-trader">
+                      <span>Trader: <strong>Farmer Juan Dela Cruz (Isabela)</strong></span>
+                      <button class="accept-trade-btn">Accept Trade</button>
+                    </div>
+                  </div>
+
+                  <div class="trade-card">
+                    <div class="trade-card-head">
+                      <strong>TR-PH-405</strong>
+                      <span class="status-badge paid">AGREED ✓</span>
+                    </div>
+                    <div class="trade-items-swap">
+                      <div class="swap-box offer-box">
+                        <span class="swap-label">OFFERING</span>
+                        <strong>Kubota Kuliglig Parts</strong>
+                      </div>
+                      <div class="swap-arrow">⇄</div>
+                      <div class="swap-box want-box">
+                        <span class="swap-label">WANT</span>
+                        <strong>50 Liters Diesel Fuel</strong>
+                      </div>
+                    </div>
+                    <div class="trade-trader">
+                      <span>Trader: <strong>Farmer Maria Santos (Nueva Ecija)</strong></span>
+                      <span class="awaiting-tag">Awaiting Handover</span>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+
+              <div class="phone-home-indicator"></div>
+            </div>
+            <div class="node-label">11. P2P Item Trade Screen</div>
+          </div>
+
+        </div> <!-- /.flow-layout -->
+
+      </div> <!-- /#canvas-world -->
+
+    </main>
+
+  </div> <!-- /.workspace -->
+
+  <!-- Incoming Patch Updates Modal -->
+  <div id="patch-modal" class="patch-modal">
+    <div id="patch-modal-backdrop" class="patch-modal-backdrop"></div>
+    <div class="patch-modal-container">
+      <div class="patch-modal-header">
+        <div class="patch-modal-title">
+          <span class="patch-pill-incoming">INCOMING PATCH</span>
+          <h2>🚀 AGRINEGROW Patch v2.5.0 Notes</h2>
+        </div>
+        <button id="btn-close-patch" class="patch-close-btn">✕</button>
+      </div>
+
+      <div class="patch-modal-body">
+        <div class="patch-release-banner">
+          <div class="release-info">
+            <strong>Target Release Date</strong>
+            <span>Q3 2026 • Central Luzon Regional Rollout</span>
+          </div>
+          <span class="patch-ver-tag">v2.5.0 Preview</span>
+        </div>
+
+        <h3 class="patch-subheading">✨ Key Incoming Features & Enhancements</h3>
+
+        <div class="patch-feature-list">
+          <div class="patch-feature-card">
+            <div class="patch-feat-icon">🤖</div>
+            <div class="patch-feat-content">
+              <strong>AI Crop Disease & Pest Diagnostic Scanner</strong>
+              <p>Snap a picture of rice leaves or corn husks using your camera for instant AI detection of Rice Tungro, Bacterial Blight, or Fall Armyworm with localized pesticide recommendations.</p>
+            </div>
+          </div>
+
+          <div class="patch-feature-card">
+            <div class="patch-feat-icon">🚜</div>
+            <div class="patch-feat-content">
+              <strong>Peer-to-Peer Machinery & Equipment Rental</strong>
+              <p>Rent available combine harvesters, Kubota tractors, and irrigation pumps directly from registered local farmers at affordable daily rates.</p>
+            </div>
+          </div>
+
+          <div class="patch-feature-card">
+            <div class="patch-feat-icon">🌤️</div>
+            <div class="patch-feat-content">
+              <strong>Typhoon & Weather Risk Crop Micro-Insurance</strong>
+              <p>Parametric crop insurance integration with instant auto-payout via LandBank & GCash whenever PAGASA signals Typhoon Warning Level 3 or heavy flooding.</p>
+            </div>
+          </div>
+
+          <div class="patch-feature-card">
+            <div class="patch-feat-icon">📈</div>
+            <div class="patch-feat-content">
+              <strong>Live Farmgate Palay & Corn Market Price Ticker</strong>
+              <p>Real-time daily buying prices updated straight from NFA, San Miguel Foods, and local buying stations across Nueva Ecija, Isabela, and Cagayan Valley.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="patch-modal-footer">
+        <button id="btn-dismiss-patch" class="primary-fit-btn" style="width: 100%;">Got It • Return to Flow Board</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Play App Interactive Prototype Modal -->
+  <div id="play-modal" class="play-modal">
+    <div id="play-modal-backdrop" class="play-modal-backdrop"></div>
+    <div class="play-modal-container">
+      <div class="play-toolbar">
+        <div class="play-brand">
+          <img src="agrinegrow_icon.png" alt="Icon" class="play-logo-sm">
+          <span>AGRINEGROW Interactive App Simulator</span>
+        </div>
+        <div class="play-controls">
+          <select id="play-screen-select" class="play-select-dropdown">
+            <option value="screen-splash">01. Splash Screen</option>
+            <option value="screen-login">02. Login Screen</option>
+            <option value="screen-dashboard">03. Dashboard</option>
+            <option value="screen-income">04. Income & Revenue</option>
+            <option value="screen-expenses">05. Farm Expenses</option>
+            <option value="screen-profit">06. Profit Analysis</option>
+            <option value="screen-sales">07. Sales Records</option>
+            <option value="screen-inventory">08. Stock & Storage</option>
+            <option value="screen-reports">09. Financial Reports</option>
+            <option value="screen-profile">10. User Profile</option>
+            <option value="screen-trade">11. P2P Item Exchange 🤝</option>
+          </select>
+          <button id="btn-restart-flow" class="play-action-btn" title="Restart Flow">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+            Restart
+          </button>
+          <button id="btn-close-play" class="play-close-btn" title="Exit Simulator">✕ Exit</button>
+        </div>
+      </div>
+      <div class="play-viewport">
+        <div id="play-phone-frame" class="play-phone-frame">
+          <div class="phone-header">
+            <span class="phone-time">09:41</span>
+            <div class="phone-dynamic-island"></div>
+            <div class="phone-icons">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3c-4.97 0-9 4.03-9 9 0 2.12.74 4.07 1.97 5.61L4.35 19.4c-.39.39-.39 1.02 0 1.41.39.39 1.02.39 1.41 0l1.9-1.9C9.2 19.54 10.55 20 12 20c4.97 0 9-4.03 9-9s-4.03-9-9-9z"/></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M15.67 4H14V2h-4v2H8.33C7.6 4 7 4.6 7 5.33v15.33C7 21.4 7.6 22 8.33 22h7.33c.74 0 1.34-.6 1.34-1.33V5.33C17 4.6 16.4 4 15.67 4z"/></svg>
+            </div>
+          </div>
+
+          <!-- Dynamic Live Screen Host Container -->
+          <div id="play-screen-host" class="play-screen-host"></div>
+
+          <div class="phone-home-indicator"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
